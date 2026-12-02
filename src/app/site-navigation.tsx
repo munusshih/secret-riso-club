@@ -18,10 +18,10 @@ export function SiteNavigation() {
   }, [open]);
   return (
     <header className={styles.header}>
-      <nav className={styles.navigation} aria-label="Main navigation">{links.map(link => <a key={link} href={`#${link.toLowerCase().replaceAll(" ", "-")}`}>{link}</a>)}<button className={styles.moreLinks} aria-label="More navigation links" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>+</button></nav>
+      <nav className={styles.navigation} aria-label="Main navigation">{links.map(link => <a key={link} href={link === "Printing" ? "/printing-service" : `#${link.toLowerCase().replaceAll(" ", "-")}`}>{link}</a>)}<button className={styles.moreLinks} aria-label="More navigation links" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>+</button></nav>
       <div className={styles.menu} ref={menu}>
         <button className={`${styles.menuButton} ${open ? styles.menuOpen : ""}`} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}><span /><span /><span /></button>
-        <nav id="site-menu" className={styles.menuPanel} aria-label="Expanded navigation" hidden={!open}>{links.map(link => <a key={link} href={`#${link.toLowerCase().replaceAll(" ", "-")}`} onClick={() => setOpen(false)}>{link}</a>)}</nav>
+        <nav id="site-menu" className={styles.menuPanel} aria-label="Expanded navigation" hidden={!open}>{links.map(link => <a key={link} href={link === "Printing" ? "/printing-service" : `#${link.toLowerCase().replaceAll(" ", "-")}`} onClick={() => setOpen(false)}>{link}</a>)}</nav>
       </div>
     </header>
   );

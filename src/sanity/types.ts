@@ -22,6 +22,97 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
+export type PrintPackage = {
+  _id: string;
+  _type: "printPackage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  subtitle?: string;
+  slug?: Slug;
+  description?: string;
+  gallery?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    caption?: string;
+    _type: "image";
+    _key: string;
+  }>;
+  available?: boolean;
+  demoPricing?: boolean;
+  quantities?: Array<{
+    id?: string;
+    label?: string;
+    available?: boolean;
+    additionalCents?: number;
+    value?: number;
+    _type: "printQuantity";
+    _key: string;
+  }>;
+  papers?: Array<{
+    id?: string;
+    label?: string;
+    available?: boolean;
+    additionalCents?: number;
+    _type: "printPaper";
+    _key: string;
+  }>;
+  inks?: Array<{
+    id?: string;
+    label?: string;
+    available?: boolean;
+    additionalCents?: number;
+    hex?: string;
+    _type: "printInk";
+    _key: string;
+  }>;
+  requiredInks?: number;
+  prices?: Array<{
+    quantityId?: string;
+    paperId?: string;
+    cents?: number;
+    catalogVariationId?: string;
+    fixedLink?: {
+      id?: string;
+      url?: string;
+      inkIds?: Array<string>;
+      fingerprint?: string;
+    };
+    _type: "printPrice";
+    _key: string;
+  }>;
+  checkoutName?: string;
+  artwork?: string;
+  turnaround?: string;
+  shipping?: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
 export type Workshop = {
   _id: string;
   _type: "workshop";
@@ -74,7 +165,13 @@ export type Workshop = {
     } & WorkshopSession
   >;
   optionalOfficeHours?: WorkshopSession;
-  timeZone?: string;
+  timeZone?:
+    | "America/New_York"
+    | "America/Chicago"
+    | "America/Denver"
+    | "America/Los_Angeles"
+    | "Europe/London"
+    | "UTC";
   attendanceNote?: string;
   ticketUrl?: string;
   registrationStatus?:
@@ -96,28 +193,6 @@ export type WorkshopSession = {
   dateStatus?: "unconfirmed" | "confirmed";
   startsAt?: string;
   endsAt?: string;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
 };
 
 export type SampleNote = {
@@ -238,11 +313,12 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
-  | Workshop
-  | WorkshopSession
+  | PrintPackage
   | SanityImageCrop
   | SanityImageHotspot
   | Slug
+  | Workshop
+  | WorkshopSession
   | SampleNote
   | Homepage
   | SanityImagePaletteSwatch
@@ -268,6 +344,70 @@ export type SAMPLE_NOTE_QUERY_RESULT = {
 // Query: *[_type == "homepage" && _id == "homepage"][0] { introduction }
 export type HOMEPAGE_QUERY_RESULT = {
   introduction: string | null;
+} | null;
+
+// Source: src/sanity/lib/print-packages.ts
+// Variable: PRINT_PACKAGE_QUERY
+// Query: *[_type == "printPackage" && ($id == "" || _id == $id) && ($slug == "" || slug.current == $slug)] | order(_createdAt asc)[0]{ _id,_rev,title,subtitle,description,slug,available,demoPricing,checkoutName,requiredInks,artwork,turnaround,shipping, gallery[]{_key,alt,caption,asset,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}, quantities[]{_key,id,label,value,available,additionalCents},papers[]{_key,id,label,available,additionalCents},inks[]{_key,id,label,hex,available,additionalCents}, prices[]{_key,quantityId,paperId,cents,catalogVariationId,fixedLink{id,url,inkIds,fingerprint}}}
+export type PRINT_PACKAGE_QUERY_RESULT = {
+  _id: string;
+  _rev: string;
+  title: string | null;
+  subtitle: string | null;
+  description: string | null;
+  slug: Slug | null;
+  available: boolean | null;
+  demoPricing: boolean | null;
+  checkoutName: string | null;
+  requiredInks: number | null;
+  artwork: string | null;
+  turnaround: string | null;
+  shipping: string | null;
+  gallery: Array<{
+    _key: string;
+    alt: string | null;
+    caption: string | null;
+    asset: SanityImageAssetReference | null;
+    url: string | null;
+    width: number | null;
+    height: number | null;
+  }> | null;
+  quantities: Array<{
+    _key: string;
+    id: string | null;
+    label: string | null;
+    value: number | null;
+    available: boolean | null;
+    additionalCents: number | null;
+  }> | null;
+  papers: Array<{
+    _key: string;
+    id: string | null;
+    label: string | null;
+    available: boolean | null;
+    additionalCents: number | null;
+  }> | null;
+  inks: Array<{
+    _key: string;
+    id: string | null;
+    label: string | null;
+    hex: string | null;
+    available: boolean | null;
+    additionalCents: number | null;
+  }> | null;
+  prices: Array<{
+    _key: string;
+    quantityId: string | null;
+    paperId: string | null;
+    cents: number | null;
+    catalogVariationId: string | null;
+    fixedLink: {
+      id: string | null;
+      url: string | null;
+      inkIds: Array<string> | null;
+      fingerprint: string | null;
+    } | null;
+  }> | null;
 } | null;
 
 // Source: src/sanity/lib/workshop-queries.ts
@@ -304,7 +444,14 @@ export type WORKSHOP_QUERY_RESULT = {
     } & WorkshopSession
   > | null;
   optionalOfficeHours: WorkshopSession | null;
-  timeZone: string | null;
+  timeZone:
+    | "America/Chicago"
+    | "America/Denver"
+    | "America/Los_Angeles"
+    | "America/New_York"
+    | "Europe/London"
+    | "UTC"
+    | null;
   attendanceNote: string | null;
   ticketUrl: string | null;
   registrationStatus:
@@ -348,7 +495,14 @@ export type UPCOMING_WORKSHOPS_QUERY_RESULT = Array<{
   slug: string | null;
   category: string | null;
   shortDescription: string | null;
-  timeZone: string | null;
+  timeZone:
+    | "America/Chicago"
+    | "America/Denver"
+    | "America/Los_Angeles"
+    | "America/New_York"
+    | "Europe/London"
+    | "UTC"
+    | null;
   sessions: Array<{
     _key: string;
     startsAt: string | null;
@@ -375,6 +529,7 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "sampleNote"] | order(_createdAt desc, _id asc)[0] {\n    _id, title, message\n  }\n': SAMPLE_NOTE_QUERY_RESULT;
     '\n  *[_type == "homepage" && _id == "homepage"][0] { introduction }\n': HOMEPAGE_QUERY_RESULT;
+    '*[_type == "printPackage" && ($id == "" || _id == $id) && ($slug == "" || slug.current == $slug)] | order(_createdAt asc)[0]{\n _id,_rev,title,subtitle,description,slug,available,demoPricing,checkoutName,requiredInks,artwork,turnaround,shipping,\n gallery[]{_key,alt,caption,asset,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height},\n quantities[]{_key,id,label,value,available,additionalCents},papers[]{_key,id,label,available,additionalCents},inks[]{_key,id,label,hex,available,additionalCents},\n prices[]{_key,quantityId,paperId,cents,catalogVariationId,fixedLink{id,url,inkIds,fingerprint}}\n}': PRINT_PACKAGE_QUERY_RESULT;
     '\n  *[_type == "workshop" && slug.current == $slug][0] {\n    _id, title, slug, category, instructor, shortDescription, fullDescription,\n    sessions, optionalOfficeHours, timeZone, attendanceNote, ticketUrl,\n    registrationStatus, scheduleNotes, sourceUrl,\n    coverImage {alt, asset->{url, metadata{dimensions}}},\n    gallery[] { _key, alt, asset->{url, metadata{dimensions}} }\n  }\n': WORKSHOP_QUERY_RESULT;
     '\n  *[_type == "workshop" && featuredOnHomepage == true && defined(slug.current)\n    && registrationStatus in ["open", "waitlist", "soldOut", "closed"]\n    && defined(timeZone) && count(sessions) > 0\n    && count(sessions[dateStatus == "confirmed" && defined(startsAt) && defined(endsAt)\n      && dateTime(endsAt) > dateTime(startsAt)]) == count(sessions)\n    && count(sessions[dateTime(startsAt) >= dateTime($now)]) > 0] {\n      _id, title, "slug": slug.current, category, shortDescription, timeZone,\n      "sessions": sessions[dateTime(startsAt) >= dateTime($now)] { _key, startsAt, endsAt }\n  }\n': UPCOMING_WORKSHOPS_QUERY_RESULT;
     '\n  *[_type == "workshop" && featuredOnHomepage == true && defined(slug.current)\n    && !(registrationStatus in ["cancelled", "archived"])\n    && (count(sessions) == 0 || count(sessions[dateStatus != "confirmed" || !defined(startsAt) || !defined(endsAt)]) > 0)]\n    | order(title asc) {\n      _id, title, "slug": slug.current, category, shortDescription,\n      sessions[] { sourceDateLabel }\n    }\n': UNCONFIRMED_WORKSHOPS_QUERY_RESULT;

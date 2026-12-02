@@ -1,0 +1,10 @@
+import { readFile } from 'node:fs/promises';
+import ts from 'typescript';
+import assert from 'node:assert/strict';
+const source = await readFile(new URL('../src/lib/square/validation.ts', import.meta.url), 'utf8');
+const { amountInCents, idempotencyKey } = await import(`data:text/javascript;base64,${Buffer.from(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText).toString('base64')}`);
+for (const [input, expected] of [['1', 100], ['1.01', 101], ['10.1', 1010], ['100.00', 10000]]) assert.equal(amountInCents(input), expected);
+for (const input of [undefined, null, 1, {}, '', '-1', '0', '0.99', '100.01', '999999', '1.001', '1e2', 'Infinity', 'NaN', ' 1', '01.00', '1.']) assert.throws(() => amountInCents(input), undefined, `must reject ${JSON.stringify(input)}`);
+assert.equal(idempotencyKey('d97b4ef8-deb0-4e68-83f2-8f3c0d54e688'), 'd97b4ef8-deb0-4e68-83f2-8f3c0d54e688');
+for (const input of ['', null, 123, 'not-a-uuid', 'd97b4ef8-deb0-1e68-83f2-8f3c0d54e688']) assert.throws(() => idempotencyKey(input));
+console.log('Passed: exact cents, bounds, invalid input types, decimal precision, and request UUID validation.');

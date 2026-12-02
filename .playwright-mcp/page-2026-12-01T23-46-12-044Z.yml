@@ -1,0 +1,124 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - banner [ref=f5e3]:
+      - link "SECRET RISO CLUB" [ref=f5e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f5e5]: Sandbox preview · no real orders
+    - main [ref=f5e6]:
+      - generic [ref=f5e7]: ART, DESIGN & PUBLISHING
+      - heading "Poster Printing Pack" [level=1] [ref=f5e8]
+      - generic [ref=f5e9]:
+        - generic [ref=f5e10]:
+          - figure "Two colors. Endless possibilities. 01 / 03" [ref=f5e11]:
+            - img "SRC Poster Printing Pack artwork in violet and orange" [ref=f5e12]
+            - generic [ref=f5e13]:
+              - text: Two colors. Endless possibilities.
+              - generic [ref=f5e14]: 01 / 03
+          - generic "Product images" [ref=f5e15]:
+            - button "View SRC Poster Printing Pack artwork in violet and orange" [pressed] [ref=f5e16] [cursor=pointer]
+            - button "View Original artwork, a two-color risograph version, and separated ink layers" [ref=f5e17] [cursor=pointer]
+            - button "View SRC example showing separate risograph ink layers" [ref=f5e18] [cursor=pointer]
+          - generic [ref=f5e19]:
+            - paragraph [ref=f5e20]: A two-color poster run for your artwork, event, or next big idea. The pack includes paper, optional file setup, and shipping within the continental US. Choose your print run, paper size, and inks; riso’s texture and unexpected overlaps make each print its own.
+            - group [ref=f5e21]:
+              - generic "Artwork requirements" [ref=f5e22] [cursor=pointer]
+            - group [ref=f5e23]:
+              - generic "Turnaround" [ref=f5e24] [cursor=pointer]
+            - group [ref=f5e25]:
+              - generic "Shipping" [ref=f5e26] [cursor=pointer]
+        - generic [ref=f5e27]:
+          - paragraph [ref=f5e28]: Your artwork. Two inks. One good stack.
+          - group "BUILD YOUR PACK" [ref=f5e29]:
+            - generic [ref=f5e31]:
+              - text: Quantity
+              - group "Quantity" [ref=f5e32]:
+                - button "20 copies" [pressed] [ref=f5e33] [cursor=pointer]
+                - button "50 copies" [ref=f5e34] [cursor=pointer]
+            - generic [ref=f5e35]:
+              - text: Paper size
+              - group "Paper size" [ref=f5e36]:
+                - button "8.5 × 11\"" [pressed] [ref=f5e37] [cursor=pointer]
+                - button "11 × 17\"" [ref=f5e38] [cursor=pointer]
+            - generic [ref=f5e39]:
+              - generic [ref=f5e40]:
+                - text: Ink 1
+                - combobox "Ink 1" [ref=f5e43]:
+                  - option "Blue" [selected]
+                  - option "Fluorescent pink" [disabled]
+                  - option "Black"
+                  - option "Yellow"
+                  - option "Red"
+                  - option "Violet"
+                  - option "Orange"
+                  - option "Green"
+                  - option "Bright olive green"
+                  - option "Light lime"
+                  - option "Aqua"
+                  - option "Fluorescent orange"
+                  - option "Burgundy"
+                  - option "Light gray"
+                  - option "Brown"
+                  - option "Cornflower"
+                  - option "Sunflower"
+                  - option "Teal"
+                  - option "Bright red"
+              - generic [ref=f5e44]:
+                - text: Ink 2
+                - combobox "Ink 2" [ref=f5e47]:
+                  - option "Blue" [disabled]
+                  - option "Fluorescent pink" [selected]
+                  - option "Black"
+                  - option "Yellow"
+                  - option "Red"
+                  - option "Violet"
+                  - option "Orange"
+                  - option "Green"
+                  - option "Bright olive green"
+                  - option "Light lime"
+                  - option "Aqua"
+                  - option "Fluorescent orange"
+                  - option "Burgundy"
+                  - option "Light gray"
+                  - option "Brown"
+                  - option "Cornflower"
+                  - option "Sunflower"
+                  - option "Teal"
+                  - option "Bright red"
+          - region "Your pack" [ref=f5e48]:
+            - heading "Your pack" [level=2] [ref=f5e49]
+            - generic [ref=f5e50]:
+              - generic [ref=f5e51]:
+                - term [ref=f5e52]: Posters
+                - definition [ref=f5e53]: 20 copies / 8.5 × 11"
+              - generic [ref=f5e54]:
+                - term [ref=f5e55]: Inks
+                - definition [ref=f5e56]: Blue + Fluorescent pink
+            - paragraph [ref=f5e57]: Paper, optional file setup, and continental US shipping included.
+            - generic [ref=f5e58]:
+              - generic [ref=f5e59]:
+                - text: Total
+                - generic [ref=f5e60]: USD · demo price
+              - strong [ref=f5e61]: $1.00
+          - region "Payment method" [ref=f5e62]:
+            - heading "Payment method" [level=2] [ref=f5e63]
+            - group "Payment method" [ref=f5e64]:
+              - button "01 Checkout API" [pressed] [ref=f5e65] [cursor=pointer]:
+                - generic [ref=f5e66]: "01"
+                - text: Checkout API
+                - generic [aria-hidden] [ref=f5e67]: ●
+              - button "02 Direct Payment Link" [ref=f5e68] [cursor=pointer]:
+                - generic [ref=f5e69]: "02"
+                - text: Direct Payment Link
+                - generic [aria-hidden] [ref=f5e70]: ○
+              - button "03 Web Payments SDK" [ref=f5e71] [cursor=pointer]:
+                - generic [ref=f5e72]: "03"
+                - text: Web Payments SDK
+                - generic [aria-hidden] [ref=f5e73]: ○
+            - paragraph [ref=f5e74]: Continue to Square’s secure checkout.
+          - button "Checkout $1.00 ↗" [ref=f5e75] [cursor=pointer]
+      - generic [ref=f5e76]:
+        - generic [ref=f5e77]: SECRET RISO CLUB
+        - link "Contact the studio ↗" [ref=f5e78] [cursor=pointer]:
+          - /url: mailto:printing@secretrisoclub.com
+  - button "Open Next.js Dev Tools" [ref=f5e84] [cursor=pointer]
+  - alert [ref=f5e88]

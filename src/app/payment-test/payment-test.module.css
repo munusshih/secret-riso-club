@@ -1,0 +1,31 @@
+.page { max-width: 1080px; padding: 48px 24px 80px; margin: auto; color: #202622; font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+.page h1 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -.04em; line-height: 1.1; margin: 18px 0; }
+.page h2 { font-size: 24px; letter-spacing: -.02em; line-height: 1.3; margin: 12px 0; }
+.page p { margin: 12px 0 20px; }
+.header { margin: 32px 0; max-width: 720px; }
+.badge { display: inline-block; border-radius: 30px; padding: 5px 14px; background: #e2f2e7; color: #205636; font-size: 13px; font-weight: 700; }
+.back { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { border: 1px solid #d5dcd7; padding: 28px; border-radius: 12px; background: #fff; }
+.wide { grid-column: 1 / -1; }
+.number { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #526659; }
+.page button { cursor: pointer; color: white; background: #225b3a; border: 1px solid #225b3a; border-radius: 6px; padding: 12px 18px; font-size: 14px; font-weight: 600; }
+.page button:disabled { opacity: .55; cursor: not-allowed; }
+.page button:hover:not(:disabled) { background: #163f28; }
+.label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+.page input { min-width: 0; width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #89998f; background: white; color: #202622; border-radius: 5px; }
+.page fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.cardForm { max-width: 650px; min-height: 90px; margin: 8px 0 16px; }
+.hint { font-size: 13px; color: #526159; }
+.feedback { overflow-wrap: anywhere; font-size: 14px; }
+.feedback:empty { display: none; }
+.notice { padding: 20px; border: 1px solid #dbbe77; background: #fffaec; border-radius: 8px; margin: 24px 0; }
+.log { margin-top: 42px; border-top: 1px solid #d5dcd7; padding-top: 24px; }
+.logHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logHeading button { background: white; color: #225b3a; padding: 6px 12px; }
+.log ol { list-style: none; padding: 0; }
+.log li { margin: 16px 0; padding: 16px; background: #f3f6f4; border-radius: 8px; }
+.log time { display: block; font-size: 12px; color: #526159; }
+.log pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+@media (max-width: 640px) { .grid, .fields { grid-template-columns: 1fr; } .page { padding: 28px 18px 50px; } .card { padding: 22px; } }

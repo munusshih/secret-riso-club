@@ -13,7 +13,7 @@ export const homepage = defineType({
       title: "Introduction",
       type: "text",
       rows: 8,
-      description: "The long introduction paragraph on the homepage. Publish, then refresh the website to see your change.",
+      description: "Welcome visitors and describe Secret Riso Club. Publish to update the website.",
       validation: (rule) => rule.required().max(1000),
     }),
   ],

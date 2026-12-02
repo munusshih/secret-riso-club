@@ -1,0 +1,99 @@
+{
+  "inks": [
+    {
+      "id": "black",
+      "name": "Black",
+      "hex": "#252525"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow",
+      "hex": "#ffe600"
+    },
+    {
+      "id": "red",
+      "name": "Red",
+      "hex": "#f54531"
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "hex": "#2853bf"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "hex": "#8654bc"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "hex": "#ff7a29"
+    },
+    {
+      "id": "fluorescent-pink",
+      "name": "Fluorescent pink",
+      "hex": "#ff54a4"
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "hex": "#00866d"
+    },
+    {
+      "id": "bright-olive-green",
+      "name": "Bright olive green",
+      "hex": "#9caf30"
+    },
+    {
+      "id": "light-lime",
+      "name": "Light lime",
+      "hex": "#d1e69b"
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "hex": "#79cbd5"
+    },
+    {
+      "id": "fluorescent-orange",
+      "name": "Fluorescent orange",
+      "hex": "#ff5636"
+    },
+    {
+      "id": "burgundy",
+      "name": "Burgundy",
+      "hex": "#8c344d"
+    },
+    {
+      "id": "light-gray",
+      "name": "Light gray",
+      "hex": "#bdc4c6"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "hex": "#8b634a"
+    },
+    {
+      "id": "cornflower",
+      "name": "Cornflower",
+      "hex": "#8299ce"
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "hex": "#ffc62d"
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "hex": "#078e9a"
+    },
+    {
+      "id": "bright-red",
+      "name": "Bright red",
+      "hex": "#ff443d"
+    }
+  ]
+}

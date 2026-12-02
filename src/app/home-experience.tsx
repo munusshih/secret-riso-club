@@ -88,7 +88,7 @@ export function HomeExperience({ children, description, calendar }: { children: 
           <div className={styles.sidelabel} aria-hidden="true"><span>artist-run bookstore</span><span>artist-run bookstore</span></div>
           <ScrollBlocks />
           <p className={styles.what}>WHAT IS THIS PLACE?</p>
-          <div className={styles.offeringList}>{offerings.map(item => <span key={item} id={({ Bookstore: "store", "Design Studio": "studio", "Print Studio": "printing", Memberships: "join-us", "Public Programs": "programs", Music: "community" } as Record<string, string>)[item]}>{item}</span>)}</div>
+          <div className={styles.offeringList}>{offerings.map(item => <span key={item} id={({ Bookstore: "store", "Design Studio": "studio", "Print Studio": "printing", Memberships: "join-us", "Public Programs": "programs", Music: "community" } as Record<string, string>)[item]}>{item === "Print Studio" ? <Link href="/printing-service">{item}</Link> : item}</span>)}</div>
           <div className={styles.visit}><Hours /><p className={styles.address}>122 CENTRAL AVE – BROOKLYN</p><button ref={calendarButton} className={styles.calendarButton} aria-expanded={calendarOpen} aria-controls="calendar-panel" onClick={() => setCalendarOpen(!calendarOpen)}>CALENDAR</button></div>
           <div className={styles.nueva}><p>NUEVA YOL</p><ClubMark className={styles.smallMark} /></div>
           <ClubMark className={styles.largeMark} />
